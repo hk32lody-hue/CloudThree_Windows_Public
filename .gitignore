@@ -1,0 +1,31 @@
+# Python and editor output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# Local data and private builds
+.env
+.env.*
+.codex/
+*.key
+*.pem
+*.log
+*.db
+*.sqlite*
+*.json
+*.csv
+*.zip
+!CloudThree_Windows_v1.0_Public.zip
+*.7z
+*.png
+*.jpg
+*.webp
+private/
+local/
+user_data/
