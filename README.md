@@ -4,7 +4,7 @@
 
 Cloud Three 是一款實驗性桌面工具，用於核對三筆由你指定的 Codex 雲端對話。工具會查詢當次帳戶可見的已封存與未封存清單，比對標題、更新時間與對話識別碼。若只想檢查比對結果，可在唯讀畫面選「清空並返回」。
 
-[下載 Windows 公開版 ZIP](./CloudThree_Windows_v1.0_Public.zip) · [完整使用說明](./CloudThree/使用說明.txt) · [查看原始碼](./CloudThree/)
+[下載 Windows 公開版 ZIP](./CloudThree_Windows_v1.0_Public.zip) · [完整使用說明](./CloudThree/使用說明.txt) · [瀏覽完整原始碼](https://github.com/hk32lody-hue/CloudThree_Windows_Public/tree/main/CloudThree) · [主程式 main.py](./CloudThree/main.py)
 
 > [!WARNING]
 > **最後確認一次，程式就會依序嘗試永久刪除全部三筆。** 每筆送出前不會再跳出確認視窗。按「停止後續」只能阻止尚未送出的請求。部分成功時，先前完成的操作無法復原。
@@ -16,6 +16,20 @@ Cloud Three 是一款實驗性桌面工具，用於核對三筆由你指定的 C
 1. 安裝 [Python 3.13 Windows 64 位元標準版](https://www.python.org/downloads/windows/)，保留 Tcl/Tk 元件。
 2. 將 ZIP **全部解壓縮**，開啟 `CloudThree` 資料夾，按兩下 `Start.cmd`。
 3. 先選 **「離線演練」**。不必填表或登入，就可以用三筆虛構目標和一筆保留項目練習確認與取消。
+
+## 原始碼導覽
+
+從 [主程式 main.py](./CloudThree/main.py) 開始，可以看到表單、離線演練與最後確認視窗。想追蹤一筆對話如何通過核對，可接著閱讀 [engine.py](./CloudThree/engine.py) 的 `scan`、`approve` 與 `execute`。
+
+| 功能 | 原始碼 |
+| --- | --- |
+| Windows 啟動與桌面介面 | [Start.cmd](./CloudThree/Start.cmd) · [main.py](./CloudThree/main.py) |
+| 輸入驗證、目標比對與逐筆複查 | [engine.py](./CloudThree/engine.py) |
+| 登入授權與元件準備 | [access.py](./CloudThree/access.py) · [deps.py](./CloudThree/deps.py) |
+| 雲端請求與回應解析 | [cloud.py](./CloudThree/cloud.py) · [wire.py](./CloudThree/wire.py) |
+| 離線測試入口 | [Test.cmd](./CloudThree/Test.cmd) · [check.py](./CloudThree/check.py) |
+| 表單、介面與流程測試 | [test_selection.py](./CloudThree/test_selection.py) · [test_ui.py](./CloudThree/test_ui.py) · [test_engine.py](./CloudThree/test_engine.py) · [test_flow.py](./CloudThree/test_flow.py) |
+| 登入、元件與資料格式測試 | [test_access.py](./CloudThree/test_access.py) · [test_deps.py](./CloudThree/test_deps.py) · [test_wire.py](./CloudThree/test_wire.py) |
 
 ## 核對自己的對話
 
